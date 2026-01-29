@@ -5,6 +5,37 @@ import { GoalEntry, Milestone } from '@/types'
 import { revalidatePath } from 'next/cache'
 
 /**
+ * Fetch all goal entries across all goals within a date range
+ * Used for calendar view to show habit completions across all habits
+ */
+export async function getAllGoalEntries(
+  startDate: string,
+  endDate: string
+): Promise<GoalEntry[]> {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    throw new Error('Not authenticated')
+  }
+
+  const { data, error } = await supabase
+    .from('goal_entries')
+    .select('*')
+    .eq('user_id', user.id)
+    .eq('completed', true)
+    .gte('entry_date', startDate)
+    .lte('entry_date', endDate)
+    .order('entry_date', { ascending: true })
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  return data || []
+}
+
+/**
  * Fetch goal entries for a specific goal within a date range
  */
 export async function getGoalEntries(
