@@ -46,7 +46,7 @@ export default function LoginPage() {
 
           <div className="space-y-6 max-w-md">
             <blockquote className="text-2xl font-light leading-relaxed opacity-90">
-              "The best time to start investing was yesterday. The second best time is now."
+              &quot;The best time to start investing was yesterday. The second best time is now.&quot;
             </blockquote>
             <div className="flex items-center gap-3">
               <div className="h-px flex-1 bg-background/20" />
