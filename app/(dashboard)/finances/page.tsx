@@ -2,7 +2,8 @@ import { Metadata } from 'next'
 import { getInvestments } from '@/lib/actions/investments'
 import { InvestmentCard } from '@/components/finances/investment-card'
 import { CreateInvestmentDialog } from '@/components/finances/create-investment-dialog'
-import { TrendingUp, TrendingDown, Wallet, Plus, DollarSign, PiggyBank, BarChart3 } from 'lucide-react'
+import { ProjectionCalculator } from '@/components/finances/projection-calculator'
+import { TrendingUp, TrendingDown, Plus, DollarSign, PiggyBank, BarChart3 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -234,6 +235,11 @@ export default async function FinancesPage() {
                   <InvestmentCard investment={investment} />
                 </div>
               ))}
+            </div>
+
+            {/* Projection Calculator Section */}
+            <div className="mt-16 border-t border-border/30 pt-12">
+              <ProjectionCalculator investments={investments} />
             </div>
           </>
         ) : (
